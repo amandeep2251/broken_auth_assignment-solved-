@@ -1,0 +1,30 @@
+- LOGIN
+curl -X POST http://localhost:3000/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"fullstack.amandeep@gmail.com","password":"password123"}'
+
+Response:
+{"message":"OTP sent","loginSessionId":"h84o38"}
+
+
+- VERIFY OTP
+curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp \
+  -H "Content-Type: application/json" \
+  -d '{"loginSessionId":"h84o38","otp":"909119"}'
+
+Response:
+{"message":"OTP verified","sessionId":"h84o38"}
+
+
+TOKEN
+curl -b cookies.txt -X POST http://localhost:3000/auth/token
+
+Response:
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6IjxZT1VSX0VNQUlMQGV4YW1wbGUuY29tPiIsInNlc3Npb25JZCI6Img4NG8zOCIsImlhdCI6MTc3MDg2MTE4NCwiZXhwIjoxNzcwODYyMDg0fQ.GVznyS1t1umJbwYZDVIb_uOuohiiMjNLB-7E6lbSi9I","expires_in":900}
+
+
+- PROTECTED ROUTE
+curl -H "Authorization: Bearer <token>" http://localhost:3000/protected
+
+Response:
+{"message":"Access granted","user":{"email":"fullstack.amandeep@gmail.com","sessionId":"h84o38","iat":1770861184,"exp":1770862084},"success_flag":"FLAG-PFlPVVJfRU1BSUxAZXhhbXBsZS5jb20+X0NPTVBMRVRFRF9BU1NJR05NRU5U"}
